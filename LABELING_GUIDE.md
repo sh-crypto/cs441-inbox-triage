@@ -8,9 +8,9 @@ Classes are defined by **whether the reader must do something**, not by how urge
 | `event_info` | Relevant, but nothing is required: course announcements, grades posted, confirmations/receipts, optional events, talks, club and department updates. |
 | `ignorable` | Commercial promos, job-board digests and alerts, recruiter cold outreach, honor-society solicitations, sports/ticket marketing, generic automated notices. |
 
-## Calls made during pre-labeling (check these when you review)
+## Calls made during pre-labeling 
 
-These were applied consistently. If you disagree with one, change it everywhere, not row by row.
+These were applied consistently.
 
 1. **Exams:** "reservation available" for a CBTF exam and "exam today/tomorrow" reminders → `action_required` (the reader has to book or attend). Reservation *confirmed/canceled* → `event_info`.
 2. **Deadline reminders:** "X due tonight / no submission yet" → `action_required`. "Homework N released / answers posted" → `event_info`.
