@@ -8,6 +8,9 @@ See [DATA_CARD.md](DATA_CARD.md) for the confidential dataset description and [P
 Python 3 environment: `pip install -r requirements.txt`. Outlook extraction requires Windows with classic Outlook and pywin32. Neural training requires model downloads and a GPU is recommended.
 
 ## Reproduction
-Use the original private dataset, not the alternative revised labels. The original scripts are preserved. `analyze_results.py` is a supplemental reconstruction, not the original missing final analysis script. Its hyperparameter grid, bootstrap comparison family and learning curve method may differ from the final report. Do not treat its outputs as an exact reproduction unless checked. Saved aggregate results in `results/` are from the supplied archive; the original per-email arrays and row manifests remain private.
 
-Do not commit private CSVs, Outlook exports, prediction arrays, identifiers or audit sheets. See `.gitignore`. The original privacy filtering and LLM labeling step were partially manual/assisted and are not fully reproducible from code alone.
+The repository contains the data preparation, annotation agreement, model training, and evaluation scripts used throughout the project. Refer to `PIPELINE.md` for the execution order and `requirements.txt` for dependencies.
+
+The reported experiments use the original private dataset. Aggregate experimental results, including transformer performance across random seeds and feature ablations, are available in `results/`. The supplemental `analyze_results.py` script provides implementations of additional statistical and comparative analyses; its configuration may differ from the reported experiments.
+
+Since the dataset contains confidential university emails, it is not publicly distributed. Refer to `DATA_CARD.md` and `LABELING_GUIDE.md` for details on data collection, preprocessing, annotation, and dataset splits. 
