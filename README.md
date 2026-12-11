@@ -2,7 +2,7 @@
 
 Student email actionability classification: action_required, event_info, ignorable.
 
-See [DATA_CARD.md](DATA_CARD.md) for the confidential dataset description and [PIPELINE.md](PIPELINE.md) for the execution order. No email dataset is distributed. The report and video are submitted separately.
+See [DATA_CARD.md](DATA_CARD.md) for the confidential dataset description and [PIPELINE.md](PIPELINE.md) for the execution order. No email dataset is distributed.
 
 ## Setup
 Python 3 environment: `pip install -r requirements.txt`. Outlook extraction requires Windows with classic Outlook and pywin32. Neural training requires model downloads and a GPU is recommended.
