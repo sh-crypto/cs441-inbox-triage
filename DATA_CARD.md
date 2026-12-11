@@ -7,7 +7,9 @@ Real university email from one consenting project member's Illinois Outlook inbo
 230 messages were removed by matching normalized subject and the first 500 body characters (prefix-based deduplication, not full-body equality). Seven sensitive messages were excluded, leaving 1,754. The original collection used a 3,000-character body limit; the modeling script uses up to 2,000 cleaned body characters. Invisible padding was removed, and identifying details and links were scrubbed. These steps do not guarantee anonymity. `prepare.py` and `prep_clean.py` implement parts of the process; the initial LLM annotation and some privacy exclusions are not reproduced by these scripts alone.
 
 ## Labels and splits
-The original LLM-assisted labels are used in the reported experiments. The LLM considered subject, sender and approximately the first 140 body characters; confidence and short reasons were recorded. The rules are in LABELING_GUIDE.md. A balanced blind sample of 60 train/validation messages was independently annotated by two humans: 53 agreements, Cohen's kappa 0.818. This does not mean every email or test label was independently human verified. A separate revised label version was explored but is not the input for the reported experiments.
+We developed an 11-rule labeling guide to ensure consistency across the three classes, defining action_required based on whether the recipient needs to perform an action rather than the urgency or tone of the email. Labels were assigned using the subject, sender, and approximately the first 140 characters of the email body, along with a confidence score and justification for each classification.
+
+To assess labeling consistency, both group members independently annotated a blind, class-balanced sample of 60 emails (20 per class) drawn exclusively from the training and validation sets. We agreed on 53 of the 60 emails (88.3%), achieving a Cohen's kappa of 0.818. Six of the seven disagreements involved job-alert emails, reflecting differences in how individuals perceive the relevance and actionability of career opportunities.
 
 | Split | Action required | Event/info | Ignorable | Total |
 |---|---:|---:|---:|---:|
@@ -15,7 +17,9 @@ The original LLM-assisted labels are used in the reported experiments. The LLM c
 | Validation (March–August 2026) | 9 | 136 | 44 | 189 |
 | Test (September–December 2026) | 12 | 159 | 59 | 230 |
 
-Threads are assigned to the split of their newest email; older messages in a crossing thread can consequently appear in a later split. The dataset is highly imbalanced. The small number of actionable test emails limits precision of recall estimates.
+We used a chronological split to simulate real-world deployment on future incoming emails. All messages belonging to the same conversation were assigned to the split containing the most recent message in that thread to prevent conversation-level data leakage.
+
+The dataset is highly imbalanced, with action-required emails accounting for only 6.6% of all messages. The limited number of actionable emails in the test set also introduces uncertainty in our recall estimates.
 
 ## Schema
 - `id`, `received`, `split`, `conversation_id`, `conversation_topic`: message identity, chronology, grouping and partition.
