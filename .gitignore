@@ -1,0 +1,25 @@
+# Confidential data and per-email outputs
+*.csv
+*.pst
+*.ost
+*.olm
+*.mbox
+*.eml
+*.npy
+*.npz
+row_order.json
+results.zip
+private/
+data/
+out*/
+analysis_private/
+*.pt
+*.pth
+*.safetensors
+*.env
+.env
+credentials.json
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
